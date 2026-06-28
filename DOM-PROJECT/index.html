@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Login page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form  class="form">
+    <div class="login">
+      <h1 class="h">LOGIN</h1>
+      <input type="text" class="in" placeholder="Enter the email">
+      <input type="password" class="inn" placeholder="Enter the password" >
+      <button type="submit" class="loginbtn">LOGIN</button>
+      <h4>New to this website <span class="toggle">Sign up here</span> </h4>      
+  </div>
+  </form>
+
+  <div id="dashboard" class="dashboard-container" style="display:none;">
+  <aside class="sidebar">
+    <div class="logo">FinTrack Pro</div>
+    <nav>
+      <a href="#" class="nav-item active">Dashboard</a>
+      <a href="#" class="nav-item">Settings</a>
+    </nav>
+    <button class="btn-add">+ Add Transaction</button>
+  </aside>
+
+  <main class="main-content">
+    <header class="header">
+      <h1>Financial Overview</h1>
+      <button class="logout-btn">Logout</button>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card">Current Balance <br><strong>$0.00</strong></div>
+      <div class="card">Total Income <br><strong>$0.00</strong></div>
+      <div class="card">Total Expense <br><strong>$0.00</strong></div>
+      <div class="card">Total Transactions <br><strong>0</strong></div>
+    </section>
+
+    <section class="card">
+      <h3>Transactions</h3>
+      <ul id="transactionsList"></ul>
+    </section>
+
+    <div class="bottom-layout">
+      <section class="card chart-section">
+        <h3>Cash Flow Analysis</h3>
+        <div class="placeholder-chart"></div>
+      </section>
+
+      <section class="card">
+        <h3>Preferences</h3>
+          <label>Dark Mode <input type="checkbox" id="darkToggle"></label>
+        <button class="btn-reset">Reset All Data</button>
+      </section>
+    </div>
+  </main>
+</div>
+    <div id="transactionModal" class="modal-overlay">
+  <div class="modal-content">
+    <h3>Add Transaction</h3>
+    <select id="type">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+    <select id="whereUsed">
+      <option value="shopping">Shopping</option>
+      <option value="travel">Travel</option>
+      <option value="other">Other</option>
+    </select>
+    <input type="text" id="desc" placeholder="Description">
+    <input type="number" id="amount" placeholder="Amount">
+    <input type="date" id="date">
+    <button type="button" id="saveTxn">Save Transaction</button>
+  </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
